@@ -19,7 +19,8 @@ function DiscordOAuth ({ authed, doAuth, user }: DiscordOAuthProps) {
             if (oauth.window.location.href.includes(window.location.href)) {
                 oauth.close()
                 console.log(oauth.window.location.href)
-                doAuth(oauth.window.location.href.split("?code=")[1])
+                const code = oauth.window.location.href.split("?code=")[1]
+                doAuth(code.slice(0, code.indexOf("&")))
             }
 
             // wait until it closes and then stop this watcher
